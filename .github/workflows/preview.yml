@@ -30,6 +30,12 @@ jobs:
         run: uv run tools/ci.py check
       - name: Build and publish preview (no simulator tests)
         run: uv run tools/ci.py preview
+      # iskerwin/apps 每小时也会自己合并一次：触发失败只是晚一点，不算发布失败
+      - name: Refresh the shared IPA source
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.APPS_TOKEN }}
+        run: gh workflow run merge.yml -R iskerwin/apps
       - name: Keep logs and package
         if: always()
         uses: actions/upload-artifact@v7

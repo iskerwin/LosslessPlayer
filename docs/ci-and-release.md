@@ -47,6 +47,7 @@ PR 检查和开发版的基线相同，所以合并后的 main 文件树与 PR �
 - 预览包构建号为「当前开发版号.序号」，如 155.1、155.2，标签 `preview-<号>`。安装源只列最新一个预览包；下一个开发版号更大，会覆盖安装并把旧预览从安装源移除。
 - 界面或交互改动 MUST 先发预览包在手机上确认，再合并。
 - 安装源 `apps.json` MUST 留在 main：AltStore 订阅的地址是 `raw.githubusercontent.com/.../main/apps.json`。开发版和预览包发布后由机器人提交 `Update AltStore source for <标签> [skip ci]`，推送被拒绝时重新生成后重试，最多三次。开发版和预览包共用发布锁，不会同时改安装源。
+- 发布成功后触发 [iskerwin/apps](https://github.com/iskerwin/apps) 更新合并源（Ledger X 和 Lossless 共用一个地址），用密钥 `APPS_TOKEN`。触发失败不影响发布，合并源每小时也会自己更新。
 
 ## 失败、重试与证据
 
